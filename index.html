@@ -71,17 +71,17 @@ h1{position:relative;z-index:2;font-size:clamp(84px,17.2vw,300px);line-height:.7
 .lady{--lit:#ff5b7c}.perf{--lit:#6cff45;background:#0b1a45}.chau{--lit:#ff9a3c;background:#1d0905}.live{--lit:#ff7ad1;background:#0b0710}.mus{--lit:#ffc46b;background:#050304}
 .ch>img,.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .veil,.cover{position:absolute;inset:0;pointer-events:none}
-.veil{background:linear-gradient(to top,rgb(0 0 0/.9),rgb(0 0 0/.62) 38%,transparent 66%)}
+.veil{background:linear-gradient(to top,rgb(0 0 0/.92),rgb(0 0 0/.7) 42%,transparent 68%)}
 .cover{background:#000;opacity:0;z-index:9}
 .txt{position:relative;text-shadow:0 1px 12px rgb(0 0 0/.75)}.txt a{text-shadow:none}
 .ch h2{font-size:clamp(4.4rem,10vw,9.5rem);transform:scaleY(1.14);transform-origin:bottom;color:var(--lit);white-space:nowrap}
 .lady h2{text-shadow:0 0 28px rgb(232 36 79/.75)}
 .chau h2,.mus h2{font-size:clamp(3rem,min(15vw,9.5vh),9.5rem)}.chau>img{filter:brightness(1.4)}
-.perf h2{font:400 min(27vw,44vh,26rem)/.9 Pin,cursive;margin-left:-.05em;padding:.12em .3em .1em .1em;transform:none}
+.perf h2{font:400 min(27vw,44vh,19rem)/.9 Pin,cursive;margin-left:-.05em;padding:.12em .3em .1em .1em;transform:none}
 .meta{margin:14px 0 0;font-size:1rem;opacity:.88}
 .ch .acts{margin-top:20px;min-height:48px}
-.run{max-width:35rem;margin-bottom:26px}
-.run p{margin:0 0 1.6em;font-size:clamp(1.25rem,1.8vw,1.65rem);line-height:1.45}.run p:last-child{margin-bottom:0}
+.run{max-width:31rem;margin-bottom:26px}
+.run p{margin:0 0 1.6em;font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.42}.run p:last-child{margin-bottom:0}
 .run small,cite{display:block;margin-top:10px;font-style:normal;font-size:.95rem;opacity:.8}
 .btn svg{width:13px;height:15px;margin-right:11px}
 
@@ -93,7 +93,8 @@ h1{position:relative;z-index:2;font-size:clamp(84px,17.2vw,300px);line-height:.7
 .st #stage>.ch.in{box-shadow:0 -24px 60px rgb(0 0 0/.6)}
 .st .front{padding-bottom:calc(100lvh - 100svh + 58px + clamp(14px,2vw,28px))}
 /* Das nächste Foto lugt unten hervor, wippt und folgt dem Finger: Hier geht es weiter */
-.st #stage>.lady:not(.in){transform:translateY(calc(100svh - 58px));translate:0 calc(var(--pull,0)*-1px)}
+.st #stage>.ch{translate:0 0;transition:transform .8s cubic-bezier(.3,.75,.2,1),translate .8s cubic-bezier(.3,.75,.2,1)}.st .drag>.ch{transition:none!important}.st #stage>.ch.next{translate:0 calc(var(--pull,0)*-1px)}
+.st #stage>.lady:not(.in){transform:translateY(calc(100svh - 58px))}
 .st .peek{position:absolute;inset:0 0 auto;height:58px;z-index:10;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;text-decoration:none;text-shadow:0 1px 4px #000,0 0 12px #000;background:linear-gradient(rgb(0 0 0/.25),rgb(0 0 0/.5));transition:opacity .3s}
 .peek svg{width:18px;height:11px;fill:none;stroke:currentColor;stroke-width:2.6;filter:drop-shadow(0 1px 2px #000)}
 .st .in .peek{opacity:0;pointer-events:none}
@@ -102,14 +103,18 @@ h1{position:relative;z-index:2;font-size:clamp(84px,17.2vw,300px);line-height:.7
 .st #stage>.ch.in{transform:none}
 .st #stage>.ch.past,.st .hero.past{transform:translateY(-16%)}
 .st .cover{transition:opacity .8s}.st .past>.cover{opacity:.7}
-.st .run{height:clamp(170px,27vh,300px);overflow:hidden;margin-bottom:14px;-webkit-mask:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
-.st .run>div{will-change:transform}.st .run p{margin-bottom:2.6em}
+.st .run>div{display:grid;align-items:end}
+.st .run p{grid-area:1/1;margin:0;opacity:0;transform:translateY(26px);transition:opacity .28s,transform .28s}
+.st .run p.gone{transform:translateY(-26px)}
+.st .run p.on{opacity:1;transform:none;transition:opacity .45s .3s,transform .55s .3s cubic-bezier(.2,.7,.2,1)}
+/* Pfeil: im selben Kapitel folgt noch ein Absatz */
+.st .run p:not(:last-child)::after{content:"";display:block;width:12px;height:12px;margin:12px 0 5px 3px;border:solid var(--lit);border-width:0 3px 3px 0;rotate:45deg}
 .st .perf h2{clip-path:inset(-20% 100% -20% -10%)}
 .st .perf.in h2{clip-path:inset(-20% -10% -20% -10%);transition:clip-path 1.3s .55s cubic-bezier(.4,.1,.5,1)}
 .st .bar{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:center;gap:clamp(4px,3vw,44px);padding:env(safe-area-inset-top,0px) 6px 10px;background:linear-gradient(rgb(0 0 0/.78),rgb(0 0 0/.45) 60%,transparent);opacity:0;visibility:hidden;transform:translateY(-100%);transition:opacity .4s,transform .4s,visibility 0s .4s}
 .st .bar.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .4s}
 .bar a{position:relative;display:flex;align-items:center;min-height:46px;padding:0 7px;font:400 clamp(1.05rem,1.5vw,1.35rem)/1 Oran,serif;text-decoration:none;white-space:nowrap;color:#f4f1ec;opacity:.72}
-.bar a::after{content:"";position:absolute;left:7px;right:7px;bottom:5px;height:2px;background:currentColor;transform:scaleX(var(--p,0));transform-origin:left}
+.bar a::after{content:"";position:absolute;left:7px;right:7px;bottom:5px;height:2px;background:currentColor;transform:scaleX(var(--p,0));transform-origin:left;transition:transform .4s}
 .bar a[aria-current]{opacity:1;color:var(--c)}
 
 .more{position:relative;z-index:2;background:#8f1230;padding:clamp(72px,10vw,150px) var(--g) clamp(56px,8vw,120px)}
@@ -127,11 +132,16 @@ h1{position:relative;z-index:2;font-size:clamp(84px,17.2vw,300px);line-height:.7
 footer{position:relative;display:flex;flex-wrap:wrap;gap:2px 28px;margin-top:34px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px));font-size:.95rem}
 @media(min-width:1000px) and (min-aspect-ratio:4/3){
  .ch:not(.perf)>img,.end>img{left:auto;right:0;width:80%;-webkit-mask:linear-gradient(to right,transparent,#000 32%);mask:linear-gradient(to right,transparent,#000 32%)}
- .veil{background:linear-gradient(to right,rgb(0 0 0/.5),transparent 60%),linear-gradient(to top,rgb(0 0 0/.6),transparent 45%)}
+ .veil{background:linear-gradient(to right,rgb(0 0 0/.72),transparent 62%),linear-gradient(to top,rgb(0 0 0/.6),transparent 45%)}
 }
 @media(max-width:760px){
+ .st .run p{align-self:start}.ch:not(.perf) h2{font-size:clamp(3.1rem,min(15vw,9.5vh),4.4rem)}
+ .st .run{margin-bottom:18px}.ch .acts{margin-top:14px}.st #stage>.ch{padding-bottom:calc(100lvh - 100svh + 22px)}
+ .lady>img{object-position:50% 0!important}
+ .lady .veil,.live .veil{background:linear-gradient(to top,rgb(0 0 0/.92),rgb(0 0 0/.78) 48%,transparent 72%)}
+ .perf .veil{background:linear-gradient(to top,rgb(0 0 0/.85),transparent 50%)}
  .p0,.cut{bottom:23%}
- .pic::after{content:"";position:absolute;inset:55% 0 -1px;background:linear-gradient(to top,var(--night) 5%,transparent)}
+ .pic::after{content:"";position:absolute;inset:42% 0 -1px;background:linear-gradient(to top,var(--night) 5%,transparent)}
  .cut::after{display:none}
  .cut{-webkit-mask:linear-gradient(to top,transparent 6%,#000 45%);mask:linear-gradient(to top,transparent 6%,#000 45%)}
  .sub{justify-content:center;text-align:center}
@@ -214,30 +224,57 @@ $('bulb').onclick=()=>{clearInterval(run);hero.classList.add('ready');off=!off;h
 // Die Zeilen laufen einmal durch und bleiben dann stehen
 setTimeout(()=>hero.classList.add('ready'),1300);
 if(!calm){let n=0;run=setInterval(()=>{if(document.hidden||cur>=0)return;n=(n+1)%lines.length;say(lines[n]);if(!n)clearInterval(run)},4500)}
-// Bühne: Scrollen bewegt nur den Text. Das nächste Foto kommt immer in einem Zug.
-let H=0,W=0,start=[],len=[],cur=-1,wait=0;
-const measure=()=>{
- root.classList.toggle('st',innerHeight>=500);W=innerWidth;H=stage.offsetHeight;track.style.height='';
- if(!root.classList.contains('st')){all('.run>div').forEach(e=>e.style.transform='');return}
- let y=H*.12;
- chs.forEach((c,i)=>{const w=c.querySelector('.run');start[i]=y;len[i]=Math.max(H*.7,w?w.offsetHeight+w.firstElementChild.offsetHeight+H*.33:0);y+=len[i]});
- track.style.height=y+H+'px';paint()};
-const paint=()=>{wait=0;if(!root.classList.contains('st'))return;
- const y=scrollY,n=start.findLastIndex(s=>y>=s);
- if(n!==cur){cur=n;hero.classList.toggle('past',n>=0);chs.forEach((c,i)=>{c.classList.toggle('in',i<=n);c.classList.toggle('past',i<n)});
-  tabs.forEach((t,i)=>i===n?t.setAttribute('aria-current','step'):t.removeAttribute('aria-current'))}
- bar.classList.toggle('on',n>=0&&y<track.offsetHeight-H*.6);
- stage.classList.toggle('hint',y<4);stage.style.setProperty('--pull',n<0?Math.max(0,y)*.7:0);
- if(n<0)return;
- const q=y-start[n];tabs[n].style.setProperty('--p',calm?1:Math.min(1,.06+q/len[n]));tabs.forEach((t,i)=>{if(i!==n)t.style.setProperty('--p',0)});
- chs.forEach((c,i)=>{const w=c.querySelector('.run');if(!w||Math.abs(i-n)>1)return;const t=w.firstElementChild,h=w.offsetHeight,a=h+t.offsetHeight,k=i<n?a:i>n?0:Math.max(0,Math.min(a,(q-H*.06)/(len[i]-H*.25)*a));
-  t.style.transform=`translate3d(0,${h-k}px,0)`})};
+// Bühne: ein Wisch, ein Schritt. Jeder Schritt ist ein Textabsatz oder ein neues Foto.
+const steps=[[-1,0]];chs.forEach((c,i)=>{const n=Math.max(1,c.querySelectorAll('.run p').length);for(let k=0;k<n;k++)steps.push([i,k])});
+const LAST=steps.length-1,at=i=>steps.findIndex(s=>s[0]===i);
+let H=0,W=0,S=0,cur=-1,now=-1,wait=0,end=0,seen=0,finger=0,below=false;
+const on=()=>root.classList.contains('st'),pull=v=>{stage.style.setProperty('--pull',v);stage.classList.toggle('drag',v>0);stage.classList.toggle('hint',!now&&!v)};
+const measure=()=>{const foot=on()&&scrollY>end+2,turn=W&&innerWidth!==W,c=on()?cur:chs.findLastIndex(e=>e.getBoundingClientRect().top<innerHeight*.5),k=now;
+ // Bühne oder gestapelt entscheidet sich nur beim Laden und Drehen, nicht durch die Adressleiste
+ if(innerWidth!==W)root.classList.toggle('st',innerHeight>=500);W=innerWidth;H=stage.offsetHeight;track.style.height='';
+ if(!on()){if(turn&&!foot&&c>=0)chs[c].scrollIntoView();return}
+ S=Math.round(H*.6);end=LAST*S;track.style.height=end+H+'px';
+ if(!foot){if(turn&&steps[Math.max(0,k)][0]!==c)return go(Math.max(0,at(c)));if(k>0)scrollTo(0,k*S)}paint()};
+const show=n=>{if(n===now)return;now=n;const [c,k]=steps[n],nx=steps[n+1];cur=c;pull(0);
+ hero.classList.toggle('past',c>=0);
+ chs.forEach((e,i)=>{e.classList.toggle('in',i<=c);e.classList.toggle('past',i<c);e.classList.toggle('next',!!nx&&nx[0]===i&&i>c);
+  e.querySelectorAll('.run p').forEach((p,j)=>{p.classList.toggle('on',i===c&&j===k);p.classList.toggle('gone',i<c||(i===c&&j<k))})});
+ tabs.forEach((t,i)=>{i===c?t.setAttribute('aria-current','step'):t.removeAttribute('aria-current');t.style.setProperty('--p',i===c?(k+1)/steps.filter(s=>s[0]===c).length:0)})};
+const paint=()=>{wait=0;if(!on())return;
+ // Schwung von unten her endet am letzten Schritt, statt durch alle Kapitel zu fliegen
+ if(below&&performance.now()-finger<4000&&scrollY<end)scrollTo(0,end);
+ seen=scrollY;show(Math.max(0,Math.min(LAST,Math.round(seen/S))));bar.classList.toggle('on',cur>=0&&seen<end+H*.4)};
+const go=n=>{below=false;pull(0);scrollTo(0,n*S);seen=scrollY;show(n)};
+const inside=()=>on()&&scrollY<=end+2;
 addEventListener('scroll',()=>{if(!wait)wait=requestAnimationFrame(paint)},{passive:true});
-addEventListener('resize',()=>{if(innerWidth!==W||Math.abs(stage.offsetHeight-H)>2||root.classList.contains('st')!==innerHeight>=500)measure()});
-const jump=(i,x=0)=>{if(root.classList.contains('st'))scrollTo(0,start[i]+x);else chs[i].scrollIntoView()};
-all('#pick .to,#bar a,.peek').forEach(a=>a.onclick=e=>{e.preventDefault();jump(chs.findIndex(c=>'#'+c.id===a.getAttribute('href')),4)});
-chs.forEach((c,i)=>c.addEventListener('focusin',()=>{if(root.classList.contains('st')&&i!==cur)jump(i,4)}));
-hero.addEventListener('focusin',()=>{if(cur>=0)scrollTo(0,0)});
+addEventListener('resize',()=>{if(innerWidth!==W||(on()&&Math.abs(stage.offsetHeight-H)>2))measure()});
+// Finger: Schwung gibt es auf der Bühne nicht, erst nach dem letzten Schritt scrollt die Seite normal
+let y0=0,x0=0,g=0,rest=0;
+addEventListener('touchstart',e=>{finger=performance.now();g=e.touches.length===1&&inside()&&!(window.visualViewport&&visualViewport.scale>1.01)?1:0;below=on()&&(scrollY>end+2||now===LAST);y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchmove',e=>{finger=performance.now();if(!g)return;if(e.touches.length>1){g=0;pull(0);return}
+ const d=y0-e.touches[0].clientY,x=Math.abs(x0-e.touches[0].clientX);
+ if(g===1){if(!d&&!x)return;if(!e.cancelable||(now===LAST&&d>=0)){g=0;return}g=2}
+ if(e.cancelable)e.preventDefault();
+ if(g===3)return;
+ if(finger<rest||x>Math.abs(d))return;if(Math.abs(d)>70){swipe(d);g=3}else pull(Math.max(0,d))},{passive:false});
+// kurze Ruhe nach jedem Schritt, damit hastiges Wischen keinen Text überspringt
+const swipe=d=>{const n=now+Math.sign(d);pull(0);if(n>=0&&n<=LAST){rest=performance.now()+400;go(n)}};
+const lift=e=>{if(g===2){const d=y0-e.changedTouches[0].clientY;if(e.type==='touchend'&&Math.abs(d)>22&&performance.now()>rest&&Math.abs(d)>Math.abs(x0-e.changedTouches[0].clientX))swipe(d);else pull(0)}g=0};
+addEventListener('touchend',lift);addEventListener('touchcancel',lift);
+// Mausrad und Trackpad: ein Dreh, ein Schritt, Nachlauf zählt nicht
+let lock=0,sum=0,was=0,then=0;
+addEventListener('wheel',e=>{if(!inside()||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ const t=performance.now(),d=e.deltaY*(e.deltaMode?33:1),s=Math.sign(d);if(!s||(s<0&&!now))return;
+ if(s>0&&now===LAST&&t>lock)return;
+ e.preventDefault();const tail=t-then<120&&Math.abs(d)<=was&&Math.abs(d)<80;if(t-then>200)sum=0;then=t;was=Math.abs(d);
+ if(t<lock||tail)return;sum+=d;if(Math.abs(sum)<30)return;sum=0;lock=t+650;go(Math.max(0,Math.min(LAST,now+s)))},{passive:false});
+addEventListener('keydown',e=>{if(!inside()||e.altKey||e.ctrlKey||e.metaKey)return;const b=e.target.closest&&e.target.closest('button,a');
+ const s=e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey&&!b)?1:e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey&&!b)?-1:0;
+ if(!s||now+s<0||now+s>LAST)return;e.preventDefault();go(now+s)});
+const jump=i=>{if(on())go(at(i));else chs[i].scrollIntoView()};
+all('#pick .to,#bar a,.peek').forEach(a=>a.onclick=e=>{e.preventDefault();jump(chs.findIndex(c=>'#'+c.id===a.getAttribute('href')))});
+chs.forEach((c,i)=>c.addEventListener('focusin',()=>{if(on()&&i!==cur)jump(i)}));
+hero.addEventListener('focusin',()=>{if(on()&&cur>=0)go(0)});
 const speak=x=>{l=x;root.lang=l;all('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);$('go').textContent=T[l].play.replace('{s}','LadyBoy');$('bulb').setAttribute('aria-label',T[l].light);$('lang').setAttribute('aria-label',T[l].lang);all('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));measure()};
 all('#lang button').forEach(b=>b.onclick=()=>{speak(b.dataset.l);try{sessionStorage.lang=l}catch{}});
 let k;try{k=sessionStorage.lang}catch{}
